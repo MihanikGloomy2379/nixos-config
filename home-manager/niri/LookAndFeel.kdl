@@ -1,0 +1,49 @@
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  ВНЕШНИЙ ВИД  (аналог LookAndFeel.conf в hyprland)              ║
+// ╚══════════════════════════════════════════════════════════════╝
+layout {
+    // hyprland: gaps_in=5, gaps_out=2. В niri один общий параметр gaps.
+    gaps 5
+
+    center-focused-column "never"
+
+    // Пресеты ширины колонки, переключаются по Mod+R.
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+    	width 1
+    }
+    border {
+    	width 1
+    }
+
+    // Тени в hyprland были закомментированы — оставляем выключенными.
+    // shadow { on; }
+}
+
+// ─── РАЗМЫТИЕ (blur) ───
+// В hyprland blur был включён (size 3, passes 1). В niri blur появился
+// только в версии 26.04. Проверь свою версию:  niri --version
+// Если niri >= 26.04 — РАСКОММЕНТИРУЙ блок ниже (и правило в WindowsAndWorkspace.kdl).
+// Если меньше — оставь закомментированным, иначе конфиг не пройдёт валидацию.
+//
+blur {
+     passes 2          // больше проходов = сильнее размытие (по умолчанию 3)
+     offset 3.0        // дистанция семплирования за проход
+     noise 0.03        // зерно поверх размытия
+     saturation 1.5    // подъём насыщенности цвета
+ }
+
+// ─── АНИМАЦИИ ───
+// У niri по умолчанию приятные пружинные анимации. Тонкая настройка:
+// https://niri-wm.github.io/niri/Configuration:-Animations
+animations {
+    // off                 // полностью выключить анимации
+    // slowdown 1.0        // <1 быстрее, >1 медленнее
+}
+// include "noctalia.kdl"

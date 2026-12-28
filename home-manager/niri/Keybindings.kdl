@@ -1,0 +1,109 @@
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  ПОЛНЫЙ НАБОР БИНДОВ NIRI — НА ОСНОВЕ ТВОЕГО HYPRLAND     ║
+// ║  Переменные из MyPrograms.conf учтены.                      ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+binds {
+    // Показать оверлей горячих клавиш
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // ─── Запуск программ (из Hyprland MyPrograms.conf) ───
+    Mod+Q { spawn "kitty"; }                                       // $terminal
+    Mod+E { spawn "kitty" "yazi"; }                                // $fileManager (yazi в kitty)
+    Mod+F { spawn "zen"; }       
+    Mod+R { spawn "noctalia" "msg" "panel-open" "launcher"; }                        // $menu
+    Mod+C { close-window; }                                        // killactive
+    Mod+V { toggle-window-floating; }                              // togglefloating
+    Mod+M { quit; }                                                // exit (выход из niri)
+    Mod+B { spawn "kitty" "btop"; }                                // btop (оставлен на B)
+    Mod+T { spawn "org.telegram.desktop"; }                            // Telegram
+    Mod+W { spawn-sh "noctalia msg wallpaper-random"; }            // обои (или waypaper --random)
+
+    // Блокировка и лаунчер Noctalia
+    Super+Alt+L { spawn-sh "noctalia msg session lock"; }
+    Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+
+    // ─── Громкость и яркость ───
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    // Медиаклавиши
+    XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
+    Print {screenshot-window;}
+	Ctrl+Print {screenshot;}
+	Alt+Print {screenshot-screen;}
+
+    // ╔════════════════════════════════════════════════════════════╗
+    // ║  НАВИГАЦИЯ ПО КОЛОНКАМ (линия)                            ║
+    // ║  Mod+1 → первая     Mod+0 → последняя                     ║
+    // ║  Mod+2 → влево      Mod+3 → вправо                        ║
+    // ╚════════════════════════════════════════════════════════════╝
+    Mod+1 { focus-column-first; }
+    Mod+2 { focus-column-last; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+
+    // ╔════════════════════════════════════════════════════════════╗
+    // ║  СТРЕЛКИ (финальная логика)                               ║
+    // ║  Mod+←/→          — поменять колонки местами               ║
+    // ║  Mod+Shift+←/→    — изменить ширину колонки                ║
+    // ╚════════════════════════════════════════════════════════════╝
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Shift+Left  { set-column-width "-10%"; }
+    Mod+Shift+Right { set-column-width "+10%"; }
+
+    // ─── Вертикальная навигация внутри колонки ───
+    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-window-down; }
+
+    // ─── Перемещение окна вверх/вниз (Alt+↑/↓) ───
+    Mod+Alt+Up    { move-window-up; }
+    Mod+Alt+Down  { move-window-down; }
+
+    // ─── Изменение высоты окна (Ctrl+↑/↓) ───
+    Mod+Ctrl+Up    { set-window-height "+10%"; }
+    Mod+Ctrl+Down  { set-window-height "-10%"; }
+
+    // ─── Дополнительно ───
+    Mod+F11 { fullscreen-window; }                         // твой F11 на fullscreen
+    Mod+Ctrl+M { maximize-column; }                        // бывший Mod+M (теперь на Ctrl+M)
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    Mod+Shift+F { fullscreen-window; }                    // запасной fullscreen (можешь удалить)
+    Mod+Ctrl+F  { expand-column-to-available-width; }
+    Mod+Ctrl+C  { center-column; }                        // было Mod+C — конфликт с close-window, перевешено
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R  { reset-window-height; }
+
+	// Mod+scroll — горизонтальная прокрутка (колонки)
+	Mod+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+	Mod+WheelScrollUp   cooldown-ms=150 { focus-column-left; }
+	
+	// Mod+Shift+scroll — вертикальная прокрутка (воркспейсы)
+	Mod+Shift+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+	Mod+Shift+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+E { quit; }                                 // дополнительный выход
+    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+P { power-off-monitors; }
+}

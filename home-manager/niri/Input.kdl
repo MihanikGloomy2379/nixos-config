@@ -1,0 +1,25 @@
+// ╔════════════════════════════════════════════════╗
+// ║  ВВОД  (аналог Input.conf в hyprland)             ║
+// ╚════════════════════════════════════════════════╝
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"                       // kb_layout = us,ru
+            // grp:win_space_toggle — переключение раскладки по Win+Space
+            options "grp:win_space_toggle"
+        }
+    }
+
+    touchpad {
+        natural-scroll                           // natural_scroll = true
+        tap                                   // тап = клик (в твоём hyprland не включено)
+        // dwt                                   // отключать тачпад при печати; у тебя было выкл.
+    }
+
+    mouse {
+        accel-speed 0.3                          // ~ sensitivity = 0.3 (диапазон -1.0..1.0)
+    }
+
+    // follow_mouse = 1 → фокус следует за курсором.
+    focus-follows-mouse
+}

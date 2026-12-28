@@ -1,0 +1,38 @@
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  ОКНА И РАБОЧИЕ СТОЛЫ  (аналог WindowsAndWorkspace.conf)        ║
+// ╚══════════════════════════════════════════════════════════════╝
+// Блоки window-rule можно повторять — каждый следующий дополняет/переопределяет.
+
+// Скругление углов как rounding = 5 в hyprland.
+// (Noctalia в своей доке советует 20 — если хочешь сильнее, поменяй число.)
+window-rule {
+    geometry-corner-radius 5
+    clip-to-geometry true
+}
+
+// active_opacity = 0.95 — базовая прозрачность всех окон.
+window-rule {
+    opacity 0.9
+    draw-border-with-background false
+}
+
+// inactive_opacity = 0.8 — для неактивных окон.
+window-rule {
+    match is-active=false
+    opacity 0.6
+}
+
+// Firefox «картинка-в-картинке» — плавающим (стоковое правило niri).
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// ─── РАЗМЫТИЕ ЗА ОКНАМИ ───
+// Раскомментируй ВМЕСТЕ с блоком blur в LookAndFeel.kdl (нужен niri >= 26.04).
+ window-rule {
+     background-effect {
+         blur true
+         xray false      // false = реалистичнее (размывает реальное содержимое позади)
+     }
+ }

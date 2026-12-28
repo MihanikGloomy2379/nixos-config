@@ -1,0 +1,44 @@
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  ИНТЕГРАЦИЯ NOCTALIA SHELL v5  (рекомендации из офиц. доки)     ║
+// ║  https://docs.noctalia.dev/v5/getting-started/compositor-       ║
+// ║  settings/niri/                                                 ║
+// ╚══════════════════════════════════════════════════════════════╝
+// Запуск самого шелла — в Autostart.kdl (spawn-at-startup "noctalia").
+// Биндов здесь НЕТ: они в Keybindings.kdl (один блок binds на весь конфиг).
+
+// Окно настроек Noctalia — плавающим, фиксированного размера.
+window-rule {
+    match app-id="dev.noctalia.Noctalia.Settings"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// Нужно, чтобы работали действия в уведомлениях и активация окон из Noctalia.
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+// ─── ОБОИ В РЕЖИМЕ ОБЗОРА (Overview) ───
+// v5: backdrop-слой называется noctalia-backdrop (см. backdrop.cpp).
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}
+// ─── РАЗМЫТИЕ ПОД ПАНЕЛЯМИ NOCTALIA ───
+// Раскомментируй вместе с blur в LookAndFeel.kdl (нужен niri >= 26.04).
+// layer-rule {
+//     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|osd)$"
+//     background-effect {
+//         xray false
+//     }
+// }
+// ─── ОТКЛЮЧИТЬ БЛЮР ПОД БАРОМ ───
+// Noctalia сама просит блюр под баром через ext-background-effect.
+// В noctalia.nix тумблера для этого нет — гасим на уровне niri (>= 26.04).
+layer-rule {
+    match namespace="^noctalia-bar-"
+    background-effect {
+        blur false
+    }
+}

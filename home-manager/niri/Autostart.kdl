@@ -1,0 +1,22 @@
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  АВТОЗАПУСК  (аналог Autostart.conf / exec-once в hyprland)     ║
+// ╚══════════════════════════════════════════════════════════════╝
+// spawn-sh-at-startup запускает команду через sh (на старых niri: spawn-at-startup-sh).
+// spawn-at-startup запускает бинарь напрямую (без шелла) с аргументами в кавычках.
+
+// ─── Noctalia Shell (бар, лаунчер, уведомления, локскрин, обои) ───
+spawn-at-startup "noctalia"                                   // ← сам шелл
+
+// ─── Системные демоны ───
+spawn-sh-at-startup "systemctl --user start polkit_gnome" // polkit-агент (можно заменить любым)
+// spawn-sh-at-startup "xwayland-satellite"					// x-wayland
+
+// ─── ЗАМЕНЕНО Noctalia — оставлено закомментированным ───
+// Noctalia сам рисует бар, уведомления и управляет обоями, поэтому eww / swaync /
+// waypaper с ним конфликтуют (два бара, два демона уведомлений). Раскомментируй,
+// только если решишь НЕ использовать соответствующую часть Noctalia.
+// spawn-sh-at-startup "waypaper --random"      // обои → теперь обои у Noctalia
+// spawn-sh-at-startup "swaync"                 // уведомления → теперь у Noctalia
+// spawn-sh-at-startup "eww daemon"             // бар → теперь бар у Noctalia
+// spawn-sh-at-startup "eww open bar"
+// spawn-sh-at-startup "syncthing serve --no-browser"
