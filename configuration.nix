@@ -167,7 +167,7 @@
   users.users.mihanik = {
     isNormalUser = true;
     #extraGroups = [ "wheel" "networkmanager" "kvm" "libvirtd" "docker" ];
-    extraGroups = [ "wheel" "networkmanager" "kvm" "ocrepo" ];
+    extraGroups = [ "wheel" "networkmanager" "kvm" ];
 
     shell = pkgs.fish;
   };
